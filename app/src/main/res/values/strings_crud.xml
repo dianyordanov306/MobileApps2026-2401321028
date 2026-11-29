@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_exercise">Add exercise</string>
+    <string name="edit_exercise">Edit exercise</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="add_set">+ Set</string>
+    <string name="mark_completed">Mark completed</string>
+
+    <string name="hint_name">Name</string>
+    <string name="hint_category">Category</string>
+    <string name="hint_target">Target (reps or seconds)</string>
+    <string name="switch_timed">Timed exercise (seconds)</string>
+    <string name="hint_sets">Completed sets</string>
+    <string name="hint_level">Skill level (1-5)</string>
+    <string name="hint_notes">Notes</string>
+
+    <string name="delete_title">Delete exercise?</string>
+    <string name="delete_message">\"%1$s\" will be permanently removed.</string>
+
+    <string name="filter_all">All</string>
+    <string name="filter_push">Push</string>
+    <string name="filter_pull">Pull</string>
+    <string name="filter_legs">Legs</string>
+    <string name="filter_core">Core</string>
+    <string name="filter_skill">Skill</string>
+
+    <string name="error_name_empty">Name is required</string>
+    <string name="error_name_long">Name must be at most %1$d characters</string>
+    <string name="error_target">Target must be between 1 and 999</string>
+    <string name="error_sets">Sets must be between 0 and %1$d</string>
+    <string name="error_level">Level must be between 1 and 5</string>
+</resources>

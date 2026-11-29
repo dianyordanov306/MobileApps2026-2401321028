@@ -1,16 +1,21 @@
 package com.mobileapps.calisthenicstracker.ui.main
 
 import android.os.Bundle
+import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobileapps.calisthenicstracker.R
+import com.mobileapps.calisthenicstracker.data.model.ExerciseCategory
 import com.mobileapps.calisthenicstracker.data.repository.ExerciseRepository
 import com.mobileapps.calisthenicstracker.databinding.ActivityMainBinding
+import com.mobileapps.calisthenicstracker.ui.common.ExerciseFormDialog
 import com.mobileapps.calisthenicstracker.ui.detail.DetailActivity
 import com.mobileapps.calisthenicstracker.viewmodel.ExerciseListState
 import com.mobileapps.calisthenicstracker.viewmodel.ExerciseViewModel
@@ -29,6 +34,15 @@ class MainActivity : AppCompatActivity() {
         startActivity(DetailActivity.newIntent(this, exercise.id))
     }
 
+    private val chipToCategory: Map<Int, ExerciseCategory?> = mapOf(
+        R.id.chipAll to null,
+        R.id.chipPush to ExerciseCategory.PUSH,
+        R.id.chipPull to ExerciseCategory.PULL,
+        R.id.chipLegs to ExerciseCategory.LEGS,
+        R.id.chipCore to ExerciseCategory.CORE,
+        R.id.chipSkill to ExerciseCategory.SKILL
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -38,6 +52,23 @@ class MainActivity : AppCompatActivity() {
         binding.recyclerExercises.layoutManager = LinearLayoutManager(this)
         binding.recyclerExercises.adapter = adapter
 
+        val fabMargin = (16 * resources.displayMetrics.density).toInt()
+        ViewCompat.setOnApplyWindowInsetsListener(binding.fabAdd) { view, insets ->
+            val bottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
+            (view.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin = fabMargin + bottom
+            view.requestLayout()
+            insets
+        }
+
+        binding.fabAdd.setOnClickListener {
+            ExerciseFormDialog.show(this, null) { input -> viewModel.addExercise(input) }
+        }
+
+        binding.chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            val chipId = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
+            viewModel.setCategoryFilter(chipToCategory[chipId])
+        }
+
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { render(it) }
@@ -46,9 +77,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun render(state: ExerciseListState) {
-        adapter.submitList(state.exercises)
-        binding.tvEmpty.isVisible = !state.isLoading && state.exercises.isEmpty()
+        val visibleExercises = state.exercises
+        adapter.submitList(visibleExercises)
+        binding.tvEmpty.isVisible = !state.isLoading && visibleExercises.isEmpty()
         binding.tvOverall.text = getString(R.string.overall_progress, state.overallProgressPercent)
         binding.progressOverall.setProgressCompat(state.overallProgressPercent, true)
+
+        val chipId = chipToCategory.entries.first { it.value == state.selectedCategory }.key
+        if (binding.chipGroup.checkedChipId != chipId) {
+            binding.chipGroup.check(chipId)
+        }
     }
 }
