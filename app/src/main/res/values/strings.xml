@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calisthenics Tracker</string>
+    <string name="overall_progress">Overall progress: %1$d%%</string>
+    <string name="empty_list">No exercises yet.</string>
+    <string name="target_reps">Target: %1$d reps</string>
+    <string name="target_seconds">Target: %1$d sec</string>
+    <string name="sets_progress">Sets: %1$d/%2$d</string>
+    <string name="level_format">Level %1$d</string>
+    <string name="detail_title">Exercise details</string>
+    <string name="notes_title">Notes</string>
+    <string name="no_notes">No notes yet.</string>
+    <string name="last_updated">Last updated: %1$s</string>
+</resources>

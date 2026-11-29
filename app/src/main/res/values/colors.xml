@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light palette -->
+    <color name="ct_light_primary">#B3401F</color>
+    <color name="ct_light_on_primary">#FFFFFF</color>
+    <color name="ct_light_primary_container">#FFDBD1</color>
+    <color name="ct_light_on_primary_container">#3B0900</color>
+    <color name="ct_light_secondary">#77574E</color>
+    <color name="ct_light_on_secondary">#FFFFFF</color>
+    <color name="ct_light_secondary_container">#FFDBD1</color>
+    <color name="ct_light_on_secondary_container">#2C150F</color>
+    <color name="ct_light_surface">#FFF8F6</color>
+    <color name="ct_light_on_surface">#231917</color>
+    <color name="ct_light_surface_variant">#F5DED8</color>
+    <color name="ct_light_on_surface_variant">#53433F</color>
+    <color name="ct_light_outline">#85736E</color>
+    <color name="ct_light_container_low">#FFF1ED</color>
+    <color name="ct_light_container">#FCEAE5</color>
+    <color name="ct_light_container_high">#F7E4DF</color>
+    <color name="ct_light_container_highest">#F1DFDA</color>
+
+    <!-- Dark palette -->
+    <color name="ct_night_primary">#FFB5A0</color>
+    <color name="ct_night_on_primary">#601500</color>
+    <color name="ct_night_primary_container">#872408</color>
+    <color name="ct_night_on_primary_container">#FFDBD1</color>
+    <color name="ct_night_secondary">#E7BDB2</color>
+    <color name="ct_night_on_secondary">#442A22</color>
+    <color name="ct_night_secondary_container">#5D4037</color>
+    <color name="ct_night_on_secondary_container">#FFDBD1</color>
+    <color name="ct_night_surface">#1A110F</color>
+    <color name="ct_night_on_surface">#F1DFDA</color>
+    <color name="ct_night_surface_variant">#53433F</color>
+    <color name="ct_night_on_surface_variant">#D8C2BC</color>
+    <color name="ct_night_outline">#A08C87</color>
+    <color name="ct_night_container_low">#231917</color>
+    <color name="ct_night_container">#271D1B</color>
+    <color name="ct_night_container_high">#322825</color>
+    <color name="ct_night_container_highest">#3D3230</color>
+</resources>

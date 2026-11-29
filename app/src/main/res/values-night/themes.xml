@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CalisthenicsTracker" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/ct_night_primary</item>
+        <item name="colorOnPrimary">@color/ct_night_on_primary</item>
+        <item name="colorPrimaryContainer">@color/ct_night_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ct_night_on_primary_container</item>
+        <item name="colorSecondary">@color/ct_night_secondary</item>
+        <item name="colorOnSecondary">@color/ct_night_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/ct_night_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ct_night_on_secondary_container</item>
+        <item name="colorSurface">@color/ct_night_surface</item>
+        <item name="colorOnSurface">@color/ct_night_on_surface</item>
+        <item name="colorSurfaceVariant">@color/ct_night_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ct_night_on_surface_variant</item>
+        <item name="colorOutline">@color/ct_night_outline</item>
+        <item name="colorSurfaceContainerLow">@color/ct_night_container_low</item>
+        <item name="colorSurfaceContainer">@color/ct_night_container</item>
+        <item name="colorSurfaceContainerHigh">@color/ct_night_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ct_night_container_highest</item>
+        <item name="android:colorBackground">@color/ct_night_surface</item>
+        <item name="colorOnBackground">@color/ct_night_on_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
