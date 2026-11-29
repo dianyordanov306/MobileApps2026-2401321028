@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_daily_progress">Share daily progress</string>
+    <string name="share_exercise">Share exercise</string>
+    <string name="share_chooser_title">Share workout via</string>
+    <string name="share_subject_daily">Calisthenics workout report</string>
+    <string name="share_nothing">Nothing to share yet.</string>
+</resources>

@@ -3,6 +3,8 @@ package com.mobileapps.calisthenicstracker.ui.detail
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -15,6 +17,8 @@ import com.mobileapps.calisthenicstracker.data.local.CalisthenicsExerciseEntity
 import com.mobileapps.calisthenicstracker.data.model.WorkoutProgress
 import com.mobileapps.calisthenicstracker.data.repository.ExerciseRepository
 import com.mobileapps.calisthenicstracker.databinding.ActivityDetailBinding
+import com.mobileapps.calisthenicstracker.share.ShareHelper
+import com.mobileapps.calisthenicstracker.share.WorkoutReportFormatter
 import com.mobileapps.calisthenicstracker.ui.common.ExerciseFormDialog
 import com.mobileapps.calisthenicstracker.ui.common.targetLabel
 import com.mobileapps.calisthenicstracker.viewmodel.ExerciseViewModel
@@ -62,9 +66,33 @@ class DetailActivity : AppCompatActivity() {
         }
     }
 
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_detail, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean =
+        when (item.itemId) {
+            R.id.action_share_exercise -> {
+                shareCurrentExercise()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
+    }
+
+    private fun shareCurrentExercise() {
+        val exercise = current ?: return
+        ShareHelper.share(
+            context = this,
+            subject = getString(R.string.share_subject_daily),
+            text = WorkoutReportFormatter.formatExercise(exercise),
+            chooserTitle = getString(R.string.share_chooser_title)
+        )
     }
 
     private fun showEditDialog(exercise: CalisthenicsExerciseEntity) {
