@@ -6,14 +6,14 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.mobileapps.calisthenicstracker.R
-import com.mobileapps.calisthenicstracker.data.model.ExercisePreview
+import com.mobileapps.calisthenicstracker.data.local.CalisthenicsExerciseEntity
 import com.mobileapps.calisthenicstracker.data.model.WorkoutProgress
 import com.mobileapps.calisthenicstracker.databinding.ItemExerciseBinding
 import com.mobileapps.calisthenicstracker.ui.common.targetLabel
 
 class ExerciseAdapter(
-    private val onItemClick: (ExercisePreview) -> Unit
-) : ListAdapter<ExercisePreview, ExerciseAdapter.ExerciseViewHolder>(DiffCallback) {
+    private val onItemClick: (CalisthenicsExerciseEntity) -> Unit
+) : ListAdapter<CalisthenicsExerciseEntity, ExerciseAdapter.ExerciseViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExerciseViewHolder {
         val binding = ItemExerciseBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -28,7 +28,7 @@ class ExerciseAdapter(
         private val binding: ItemExerciseBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: ExercisePreview) {
+        fun bind(item: CalisthenicsExerciseEntity) {
             val context = binding.root.context
             binding.tvName.text = item.name
             binding.tvCategory.text = item.category.label
@@ -37,18 +37,20 @@ class ExerciseAdapter(
                 R.string.sets_progress, item.completedSets, WorkoutProgress.PLANNED_SETS
             )
             binding.tvLevel.text = context.getString(R.string.level_format, item.skillLevel)
-            binding.progressExercise.setProgressCompat(
-                WorkoutProgress.exercisePercent(item.completedSets), false
-            )
+            binding.progressExercise.setProgressCompat(item.progressPercent(), false)
             binding.root.setOnClickListener { onItemClick(item) }
         }
     }
 
-    private object DiffCallback : DiffUtil.ItemCallback<ExercisePreview>() {
-        override fun areItemsTheSame(oldItem: ExercisePreview, newItem: ExercisePreview) =
-            oldItem.name == newItem.name
+    private object DiffCallback : DiffUtil.ItemCallback<CalisthenicsExerciseEntity>() {
+        override fun areItemsTheSame(
+            oldItem: CalisthenicsExerciseEntity,
+            newItem: CalisthenicsExerciseEntity
+        ) = oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: ExercisePreview, newItem: ExercisePreview) =
-            oldItem == newItem
+        override fun areContentsTheSame(
+            oldItem: CalisthenicsExerciseEntity,
+            newItem: CalisthenicsExerciseEntity
+        ) = oldItem == newItem
     }
 }
